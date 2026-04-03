@@ -5,7 +5,7 @@
 
 
 int main(int argc, char* argv[]) {
-    if (SDL_Init(SDL_INIT_VIDEO) < 0) {
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_JOYSTICK) < 0) {
         printf("ERROR: SDL_Init failed: %s\n", SDL_GetError());
         return 1;
     }
@@ -31,7 +31,12 @@ int main(int argc, char* argv[]) {
         SDL_Quit();
         return 1;
     }
-    
+    if (SDL_NumJoysticks() > 0) {
+		SDL_Joystick* joystick = SDL_JoystickOpen(0);
+		printf("Joystick opened, touchpad should work\n");
+	    } else {
+		printf("No joystick detected, touchpad may not work\n");
+	    }
     
     bool running = true;
     SDL_Event event;
